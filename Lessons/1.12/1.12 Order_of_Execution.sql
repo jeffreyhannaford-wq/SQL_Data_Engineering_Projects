@@ -45,7 +45,7 @@ WHERE jpf.job_country = 'United States'
 GROUP BY
     cd.name
 HAVING
-    COUNT (jpf.job_id) > 4000
+    COUNT (jpf.job_id) > 3000
 ORDER BY
     COUNT (jpf.job_id) DESC
 LIMIT 10;
