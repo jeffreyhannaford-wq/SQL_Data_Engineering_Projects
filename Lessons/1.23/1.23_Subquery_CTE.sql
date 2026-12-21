@@ -78,3 +78,62 @@ HAVING
     FROM job_postings_fact
     WHERE job_work_from_home = TRUE
     );
+
+--CTE Example
+--Compare how much more (or less) remote roles pay compared to onsite roles for each job title.
+--Use a CTE to calculate the median salary by title and work arrangement, and then compare those medians
+
+WITH remote_role_salaries AS (
+SELECT
+    job_title_short,
+    MEDIAN(salary_year_avg) AS median_remote_salary
+FROM job_postings_fact
+WHERE job_work_from_home = TRUE
+    AND job_country = 'United States'
+GROUP BY
+    job_title_short
+),
+
+onsite_role_salaries AS (
+SELECT
+    job_title_short,
+    MEDIAN(salary_year_avg) AS median_onsite_salary
+FROM job_postings_fact
+WHERE job_work_from_home = FALSE
+    AND job_country = 'United States'
+GROUP BY
+    job_title_short
+)
+SELECT
+    rrs.job_title_short,
+    rrs.median_remote_salary,
+    ors.median_onsite_salary,
+    rrs.median_remote_salary - ors.median_onsite_salary AS remote_premium
+FROM remote_role_salaries AS rrs
+LEFT JOIN onsite_role_salaries AS ors
+    ON rrs.job_title_short = ors.job_title_short;
+
+--Consitional Aggregation
+SELECT
+    job_title_short,
+    MEDIAN(CASE WHEN job_work_from_home = TRUE THEN salary_year_avg END) AS median_remote_salary,
+    MEDIAN(CASE WHEN job_work_from_home = FALSE THEN salary_year_avg END) AS median_onsite_salary    
+FROM job_postings_fact
+GROUP BY
+    job_title_short;
+
+
+
+SELECT *
+FROM RANGE(3) AS src(key);
+
+SELECT *
+FROM RANGE(2) AS tgt(key);
+
+SELECT *
+FROM RANGE(3) AS src(key)
+WHERE NOT EXISTS(
+    SELECT 1
+    FROM RANGE(2) AS tgt(key)
+    WHERE tgt.key = src.key
+);
