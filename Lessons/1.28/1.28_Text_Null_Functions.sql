@@ -101,7 +101,6 @@ SELECT
         ELSE 'High'
     END AS salary_category
 FROM standardized_salary_jpf AS sjpf
-WHERE salary_hour_avg IS NOT NULL OR salary_year_avg IS NOT NULL
 ORDER BY
     RANDOM()
 LIMIT 30;
