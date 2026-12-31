@@ -24,3 +24,7 @@ target/
 .idea/
 .vscode/
 __pycache__/
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
